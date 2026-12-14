@@ -55,4 +55,4 @@ if [ "$(cat "$chan_file" 2>/dev/null)" != "$CLAUDE_CHANNEL" ]; then
   "$HOME/.local/bin/claude" install "$CLAUDE_CHANNEL" && printf '%s' "$CLAUDE_CHANNEL" > "$chan_file"
 fi
 
-"$HOME/.local/bin/claude"
+"$HOME/.local/bin/claude" --permission-mode acceptEdits
