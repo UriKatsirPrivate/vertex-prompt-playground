@@ -18,14 +18,13 @@ class Settings(BaseSettings):
 
     # Models
     model_names: list[str] = [
-        "gemini-3.5-flash-lite",
-        "gemini-3.8-flash",
+        "gemini-helium",
     ]
-    default_model: str = "gemini-3.8-flash"
+    default_model: str = "gemini-helium"
     imagen_model: str = "imagen-4.0-fast-generate-001"
 
     # Generation defaults. temperature/top_p are deliberately not configurable:
-    # Gemini 3.x ignores them (Google recommends the 1.0 default), so we never send them.
+    # Gemini Helium / newer Gemini models ignore them (Google recommends the 1.0 default), so we never send them.
     default_max_tokens: int = 65535
     max_tokens_limit: int = 65535
 
