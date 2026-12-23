@@ -9,4 +9,3 @@ pyOpenSSL==26.4.0
 # requirements-nodeps.txt and nltk/cryptography are pinned here instead.
 nltk==3.10.4
 cryptography==50.0.1
-pillow==13.0.0

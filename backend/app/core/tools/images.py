@@ -5,7 +5,6 @@ are returned base64-encoded so the API can hand them to the frontend in JSON
 (rendered inline + downloadable), replacing the old ``_pil_image`` Streamlit path.
 """
 import base64
-import io
 from dataclasses import dataclass
 
 from google import genai
@@ -38,16 +37,11 @@ def generate_image_prompts(ctx: ToolContext, *, count: int = 2) -> str:
 
 
 def _image_bytes(generated_image) -> bytes:
-    """Extract JPEG bytes from a genai GeneratedImage, with a PIL fallback."""
+    """Extract JPEG bytes from a genai GeneratedImage."""
     image = generated_image.image
     data = getattr(image, "image_bytes", None)
     if data:
         return data
-    pil = getattr(image, "_pil_image", None)
-    if pil is not None:
-        buf = io.BytesIO()
-        pil.save(buf, format="JPEG")
-        return buf.getvalue()
     raise UpstreamError("Generated image contained no readable bytes.")
 
 
